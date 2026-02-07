@@ -10,8 +10,19 @@ import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/auth-store'
 import { handleServerError } from '@/lib/handle-server-error'
+import { AccentColorProvider } from './context/accent-color-provider'
+import { BandwidthProvider } from './context/bandwidth-context'
+import { BaseColorProvider } from './context/base-color-provider'
+import { BillingProvider } from './context/billing-context'
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
+import { FontScaleProvider } from './context/font-scale-provider'
+import { LayoutDensityProvider } from './context/layout-density-provider'
+import { MenuProvider } from './context/menu-provider'
+import { RadiusProvider } from './context/radius-provider'
+import { RegistrationProvider } from './context/registration-context'
+import { ShadowIntensityProvider } from './context/shadow-intensity-provider'
+import { StyleProvider } from './context/style-provider'
 import { ThemeProvider } from './context/theme-provider'
 // Generated Routes
 import { routeTree } from './routeTree.gen'
@@ -96,9 +107,31 @@ if (!rootElement.innerHTML) {
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
           <FontProvider>
-            <DirectionProvider>
-              <RouterProvider router={router} />
-            </DirectionProvider>
+            <StyleProvider>
+              <BaseColorProvider>
+                <RadiusProvider>
+                  <MenuProvider>
+                    <AccentColorProvider>
+                      <LayoutDensityProvider>
+                        <ShadowIntensityProvider>
+                          <FontScaleProvider>
+                            <DirectionProvider>
+                              <BillingProvider>
+                                <BandwidthProvider>
+                                  <RegistrationProvider>
+                                    <RouterProvider router={router} />
+                                  </RegistrationProvider>
+                                </BandwidthProvider>
+                              </BillingProvider>
+                            </DirectionProvider>
+                          </FontScaleProvider>
+                        </ShadowIntensityProvider>
+                      </LayoutDensityProvider>
+                    </AccentColorProvider>
+                  </MenuProvider>
+                </RadiusProvider>
+              </BaseColorProvider>
+            </StyleProvider>
           </FontProvider>
         </ThemeProvider>
       </QueryClientProvider>

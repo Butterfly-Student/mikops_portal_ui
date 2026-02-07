@@ -1,0 +1,157 @@
+/* ==================================================
+   LAYOUT DENSITY (Grid & Spacing Control)
+   ================================================== */
+
+/* Comfortable - Default balanced spacing */
+[data-layout-density='comfortable'] {
+    --grid-gap: clamp(0.875rem, 2vw + 0.5rem, 1.5rem);
+    --section-gap: clamp(1.5rem, 3vw + 0.5rem, 2.25rem);
+    --item-padding: clamp(0.75rem, 1vw + 0.5rem, 1.25rem);
+}
+
+/* Compact - Tighter spacing for more content */
+[data-layout-density='compact'] {
+    --grid-gap: clamp(0.625rem, 1vw + 0.25rem, 0.875rem);
+    --section-gap: clamp(1rem, 2vw + 0.25rem, 1.5rem);
+    --item-padding: clamp(0.5rem, 1vw + 0.125rem, 0.75rem);
+}
+
+[data-layout-density='compact'] .grid {
+    gap: var(--grid-gap);
+}
+
+/* Spacious - Extra breathing room */
+[data-layout-density='spacious'] {
+    --grid-gap: clamp(1rem, 4vw + 0.5rem, 2rem);
+    --section-gap: clamp(1.5rem, 6vw + 0.5rem, 3rem);
+    --item-padding: clamp(1rem, 2vw + 0.5rem, 1.5rem);
+}
+
+[data-layout-density='spacious'] .grid {
+    gap: var(--grid-gap);
+}
+
+/* ==================================================
+   SHADOW INTENSITY
+   ================================================== */
+
+/* None - Flat design, no shadows */
+[data-shadow-intensity='none'] {
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
+}
+
+[data-shadow-intensity='none'] .card,
+[data-shadow-intensity='none'] [data-slot='card'],
+[data-shadow-intensity='none'] button:not([data-variant='ghost']),
+[data-shadow-intensity='none'] [role='button']:not([data-variant='ghost']) {
+    box-shadow: none !important;
+}
+
+/* Subtle - Minimal shadows */
+[data-shadow-intensity='subtle'] {
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.06);
+    --shadow-xl: 0 8px 16px rgb(0 0 0 / 0.07);
+}
+
+[data-shadow-intensity='subtle'] .card,
+[data-shadow-intensity='subtle'] [data-slot='card'] {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* Medium - Default balanced shadows */
+[data-shadow-intensity='medium'] {
+    --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06);
+    --shadow-md: 0 4px 6px rgb(0 0 0 / 0.1), 0 2px 4px rgb(0 0 0 / 0.06);
+    --shadow-lg: 0 10px 15px rgb(0 0 0 / 0.1), 0 4px 6px rgb(0 0 0 / 0.05);
+    --shadow-xl: 0 20px 25px rgb(0 0 0 / 0.1), 0 8px 10px rgb(0 0 0 / 0.04);
+}
+
+/* Strong - Pronounced shadows for depth */
+[data-shadow-intensity='strong'] {
+    --shadow-sm: 0 2px 4px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.08);
+    --shadow-md: 0 8px 12px rgb(0 0 0 / 0.15), 0 4px 6px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 16px 24px rgb(0 0 0 / 0.18), 0 8px 12px rgb(0 0 0 / 0.12);
+    --shadow-xl: 0 32px 48px rgb(0 0 0 / 0.22), 0 16px 24px rgb(0 0 0 / 0.15);
+}
+
+[data-shadow-intensity='strong'] .card,
+[data-shadow-intensity='strong'] [data-slot='card'] {
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* ==================================================
+   FONT SCALE (Global Font Size Control)
+   ================================================== */
+
+/* Small - Reduced font sizes */
+[data-font-scale='small'] {
+    font-size: clamp(0.6875rem, 0.4vw + 0.65rem, 0.875rem);
+}
+
+[data-font-scale='small'] h1 {
+    font-size: clamp(1.125rem, 4vw + 0.5rem, 1.75rem);
+}
+
+[data-font-scale='small'] h2 {
+    font-size: clamp(1rem, 3vw + 0.5rem, 1.5rem);
+}
+
+[data-font-scale='small'] h3 {
+    font-size: clamp(0.875rem, 2vw + 0.5rem, 1.25rem);
+}
+
+[data-font-scale='small'] h4 {
+    font-size: clamp(0.8125rem, 1.5vw + 0.5rem, 1.125rem);
+}
+
+/* Normal - Default font sizes (100%) */
+[data-font-scale='normal'] {
+    font-size: clamp(0.75rem, 0.4vw + 0.7rem, 1rem);
+}
+
+/* Large - Increased font sizes */
+[data-font-scale='large'] {
+    font-size: clamp(0.875rem, 0.4vw + 0.8rem, 1.125rem);
+}
+
+[data-font-scale='large'] h1 {
+    font-size: clamp(1.5rem, 5vw + 1rem, 2.5rem);
+}
+
+[data-font-scale='large'] h2 {
+    font-size: clamp(1.25rem, 4vw + 1rem, 2rem);
+}
+
+[data-font-scale='large'] h3 {
+    font-size: clamp(1.125rem, 3vw + 0.75rem, 1.625rem);
+}
+
+[data-font-scale='large'] h4 {
+    font-size: clamp(1rem, 2vw + 0.75rem, 1.375rem);
+}
+
+/* Extra Large - Maximum font sizes for accessibility */
+[data-font-scale='extra-large'] {
+    font-size: clamp(1rem, 0.5vw + 0.9rem, 1.25rem);
+}
+
+[data-font-scale='extra-large'] h1 {
+    font-size: clamp(2rem, 6vw + 1rem, 3rem);
+}
+
+[data-font-scale='extra-large'] h2 {
+    font-size: clamp(1.75rem, 5vw + 1rem, 2.5rem);
+}
+
+[data-font-scale='extra-large'] h3 {
+    font-size: clamp(1.5rem, 4vw + 0.75rem, 2rem);
+}
+
+[data-font-scale='extra-large'] h4 {
+    font-size: clamp(1.25rem, 3vw + 0.75rem, 1.75rem);
+}

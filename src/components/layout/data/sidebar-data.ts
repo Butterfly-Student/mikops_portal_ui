@@ -21,6 +21,9 @@ import {
   AudioWaveform,
   Command,
   GalleryVerticalEnd,
+  CreditCard,
+  Activity,
+  Shield,
 } from 'lucide-react'
 import { ClerkLogo } from '@/assets/clerk-logo'
 import { type SidebarData } from '../types'
@@ -77,6 +80,21 @@ export const sidebarData: SidebarData = {
           title: 'Users',
           url: '/users',
           icon: Users,
+        },
+        {
+          title: 'Billing',
+          url: '/billing',
+          icon: CreditCard,
+        },
+        {
+          title: 'Bandwidth Usage',
+          url: '/bandwidth',
+          icon: Activity,
+        },
+        {
+          title: 'Account Status',
+          url: '/registration',
+          icon: Shield,
         },
         {
           title: 'Secured by Clerk',
